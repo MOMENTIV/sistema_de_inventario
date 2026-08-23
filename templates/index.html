@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema de Inventario</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Sistema de Inventario</h1>
+
+        <!-- =====================================
+             REGISTRAR PRODUCTO
+        ====================================== -->
+
+        <a href="/registrar">
+
+            <button class="btn-primary">
+                Registrar producto
+            </button>
+
+        </a>
+
+        <!-- =====================================
+             BUSCADOR
+        ====================================== -->
+
+        <form
+            action="/buscar"
+            method="GET"
+            class="search-form"
+        >
+
+            <input
+                type="text"
+                name="termino"
+                placeholder="Buscar producto..."
+            >
+
+            <button
+                type="submit"
+                class="btn-primary"
+            >
+                Buscar
+            </button>
+
+        </form>
+
+        <!-- =====================================
+             TABLA DE PRODUCTOS
+        ====================================== -->
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Nombre</th>
+
+                    <th>Categoría</th>
+
+                    <th>Precio</th>
+
+                    <th>Cantidad</th>
+
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for producto in productos %}
+
+                <tr>
+
+                    <td>
+                        {{ producto["id"] }}
+                    </td>
+
+                    <td>
+                        {{ producto["nombre"] }}
+                    </td>
+
+                    <td>
+                        {{ producto["categoria"] }}
+                    </td>
+
+                    <td>
+                        ${{ producto["precio"] }}
+                    </td>
+
+                    <td>
+                        {{ producto["cantidad"] }}
+                    </td>
+
+                    <td>
+
+                        <!-- EDITAR -->
+
+                        <a href="/editar/{{ producto['id'] }}">
+
+                            <button class="btn-edit">
+                                Editar
+                            </button>
+
+                        </a>
+
+
+                        <!-- ELIMINAR -->
+
+                        <form
+                            action="/eliminar/{{ producto['id'] }}"
+                            method="POST"
+                            style="display:inline;"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn-delete"
+                                onclick="return confirm('¿Está seguro de eliminar este producto?');"
+                            >
+                                Eliminar
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="6">
+
+                        No se encontraron productos.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

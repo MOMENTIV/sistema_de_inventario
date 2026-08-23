@@ -1,0 +1,135 @@
+/*CONFIGURACIÓN GENERAL*/
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 40px;
+    color: #333;
+}
+
+
+/*CONTENEDOR*/
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+
+/* TÍTULOS */
+
+h1 {
+    margin-bottom: 25px;
+}
+
+
+/* BOTONES */
+
+button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+
+/* BOTÓN PRINCIPAL */
+
+.btn-primary {
+    background-color: #2563eb;
+    color: white;
+}
+
+
+/* BOTÓN EDITAR */
+
+.btn-edit {
+    background-color: #f59e0b;
+    color: white;
+}
+
+
+/* BOTÓN ELIMINAR */
+
+.btn-delete {
+    background-color: #dc2626;
+    color: white;
+}
+
+
+/* BUSCADOR */
+
+.search-form {
+    margin: 20px 0;
+}
+
+.search-form input {
+    padding: 9px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+
+/* TABLA */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #f1f5f9;
+}
+
+
+/* FORMULARIOS */
+
+.form-container {
+    max-width: 500px;
+    margin: auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+
+/* ENLACES */
+
+a {
+    text-decoration: none;
+}
